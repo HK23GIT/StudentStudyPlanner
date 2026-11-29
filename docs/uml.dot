@@ -1,0 +1,21 @@
+digraph OOP {
+  graph [rankdir=TB, bgcolor="white", dpi=160, pad="0.3", nodesep="0.42", ranksep="0.65"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#53677c", style="filled", fillcolor="#f5f8fc", penwidth=1.3];
+  edge [color="#64748b", arrowsize=0.7, penwidth=1.3];
+  Task [label="{Task (abstract)|- taskId: String\l- title: String\l- subject: String\l- dueDate: LocalDate\l- completed: boolean\l|+ getStatus(): String\l+ getReminder(): String (abstract)\l+ getType(): String (abstract)\l}", fillcolor="#e5edf8"];
+  AssignmentTask [label="{AssignmentTask|- priority: String\l|+ getReminder(): String\l}"];
+  ExamTask [label="{ExamTask|- location: String\l|+ getReminder(): String\l}"];
+  TaskManager [label="{TaskManager|- tasks: ArrayList\<Task\>\l|+ addTask(Task): void\l+ completeTask(String): boolean\l+ getProgressPercentage(): double\l+ getRecommendation(): String\l}"];
+  FileManager [label="{FileManager|- dataPath: Path\l|+ save(TaskManager): void\l+ load(TaskManager): void\l}"];
+  Student [label="{Student|- studentId: String\l- name: String\l|+ getName(): String\l+ setName(String): void\l}"];
+  StudyPlannerGUI [label="{StudyPlannerGUI|- student: Student\l- manager: TaskManager\l- storage: FileManager\l|+ refreshAll(): void\l}"];
+  Main [label="{Main|+ main(String[]): void\l}"];
+  AssignmentTask -> Task [arrowhead=empty];
+  ExamTask -> Task [arrowhead=empty];
+  TaskManager -> Task [dir=both, arrowtail=odiamond, arrowhead=none, label=" stores multiple"];
+  StudyPlannerGUI -> TaskManager [arrowhead=vee, style=dashed];
+  StudyPlannerGUI -> FileManager [arrowhead=vee, style=dashed];
+  StudyPlannerGUI -> Student [arrowhead=vee, style=dashed];
+  Main -> StudyPlannerGUI [arrowhead=vee, style=dashed];
+  FileManager -> TaskManager [arrowhead=vee, style=dashed];
+}
