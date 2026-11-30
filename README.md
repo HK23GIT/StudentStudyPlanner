@@ -40,9 +40,3 @@ Requires JDK 21 or newer. Project targets Java 21 compatibility.
 6. Mark one task `Completed`; the completion percentage should increase.
 7. Close/reopen the application and verify saved tasks remain.
 8. Explain how the diagram in `docs/UML_Class_Diagram.md` maps to the Java classes.
-
-## GitHub
-Create a public repo, then upload this project's source (`pom.xml`, `src`, `README.md`, `docs`). **Do not upload personal or sensitive information.** Copy its URL into the report.
-
-## Academic integrity
-The assessment permits Level 2 collaborative AI assistance. Review and understand the code; test it yourself; declare relevant AI assistance as required by the course instructions. Include each member's own details in your submitted report.
